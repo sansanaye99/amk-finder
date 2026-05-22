@@ -1,5 +1,6 @@
 streamlit
 pandas
+groqs
 python-dotenv
 chromadb
 langchain
