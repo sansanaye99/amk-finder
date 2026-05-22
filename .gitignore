@@ -4,4 +4,6 @@ wsl_venv/
 __pycache__/
 chroma_db/
 *.pyc
-.idea/" > .gitignore
+.idea/
+apikey.txt
+*.env" | Out-File -FilePath .gitignore -Encoding utf8
