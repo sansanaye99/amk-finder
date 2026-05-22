@@ -1,0 +1,7 @@
+echo ".env
+venv/
+wsl_venv/
+__pycache__/
+chroma_db/
+*.pyc
+.idea/" > .gitignore
