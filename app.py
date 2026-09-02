@@ -93,22 +93,26 @@ def build_messages(question, local_context, web_context, history):
     })
     return messages
 
-
 def _groq_worker(api_key, messages, chunk_q):
     try:
-         stream = client.chat.completions.create(
-         model="openai/gpt-oss-120b",
-         messages=[{"role": "system", "content": SYSTEM_PROMPT}] + messages,
-         max_completion_tokens=2048,
-         reasoning_effort="low",
-         include_reasoning=False,
-         stream=True,
+        client = Groq(api_key=api_key)
+
+        stream = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[{"role": "system", "content": SYSTEM_PROMPT}] + messages,
+            max_completion_tokens=2048,
+            reasoning_effort="low",
+            include_reasoning=False,
+            stream=True,
         )
+
         for chunk in stream:
             delta = chunk.choices[0].delta.content
             if delta:
                 chunk_q.put(("chunk", delta))
+
         chunk_q.put(("done", None))
+
     except Exception as e:
         chunk_q.put(("error", str(e)))
 
