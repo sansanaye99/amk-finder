@@ -98,7 +98,7 @@ def _groq_worker(api_key, messages, chunk_q):
     try:
         client = Groq(api_key=api_key)
         stream = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
             messages=[{"role": "system", "content": SYSTEM_PROMPT}] + messages,
             max_tokens=1024,
             stream=True,
